@@ -1,3 +1,5 @@
+console.log("JS STARTED");
+
 [ 7 августа 2026 г. 9:41 ] ⁨Максим⁩: /* ==========================================
    MINESHAFT SHENANIGANS: REFORGED
    script.js - Part 1
@@ -1747,3 +1749,5 @@ spawnEnemy=function(){
     startEnemyAttack();
 
 };
+
+console.log("JS FINISHED");
