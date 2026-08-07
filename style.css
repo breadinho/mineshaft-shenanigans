@@ -1,0 +1,1528 @@
+/* ==========================================
+   MINESHAFT SHENANIGANS: REFORGED
+   style.css - Part 1A
+   Layout & Base
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#1f1f1f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =====================
+   Header
+===================== */
+
+header{
+    background:#2b2b2b;
+    padding:20px;
+    text-align:center;
+
+    border-bottom:4px solid #555;
+}
+
+header h1{
+    font-size:34px;
+}
+
+/* =====================
+   Main Layout
+===================== */
+
+#game{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+    padding:20px;
+
+}
+
+/* =====================
+   Panels
+===================== */
+
+#leftPanel,
+#rightPanel{
+
+    width:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+#centerPanel{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+/* =====================
+   Generic Panel
+===================== */
+
+.panel{
+
+    background:#303030;
+
+    border:3px solid #4b4b4b;
+
+    border-radius:14px;
+
+    padding:16px;
+
+}
+
+.panel h2{
+
+    margin-bottom:12px;
+
+    text-align:center;
+
+}
+
+/* =====================
+   Buttons
+===================== */
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    transition:0.2s;
+
+}
+
+button:hover{
+
+    transform:scale(1.03);
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+/* =====================
+   Progress Bars
+===================== */
+
+progress{
+
+    width:100%;
+
+    height:24px;
+
+    margin-top:8px;
+
+}
+
+/* =====================
+   Footer
+===================== */
+
+footer{
+
+    margin-top:25px;
+
+    padding:18px;
+
+    text-align:center;
+
+    background:#2b2b2b;
+
+    border-top:4px solid #555;
+
+}
+/* ==========================================
+   style.css - Part 1B
+   Right Panel & Controls
+========================================== */
+
+/* =====================
+   Inventory
+===================== */
+
+#inventory{
+
+    max-height:350px;
+
+    overflow-y:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+#inventory p{
+
+    background:#242424;
+
+    padding:8px;
+
+    border-radius:8px;
+
+    border-left:4px solid #66ff66;
+
+    font-size:15px;
+
+}
+
+/* =====================
+   Statistics
+===================== */
+
+#rightPanel .panel:last-child p{
+
+    background:#242424;
+
+    margin:5px 0;
+
+    padding:7px;
+
+    border-radius:8px;
+
+}
+
+/* =====================
+   Select Boxes
+===================== */
+
+select{
+
+    width:100%;
+
+    padding:10px;
+
+    margin-top:8px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#3d3d3d;
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+/* =====================
+   Buttons
+===================== */
+
+#changeButton{
+
+    background:#ff9800;
+
+    color:white;
+
+}
+
+#changeButton:hover{
+
+    background:#ffad33;
+
+}
+
+#mineButton{
+
+    background:#43a047;
+
+    color:white;
+
+}
+
+#mineButton:hover{
+
+    background:#5dbb5d;
+
+}
+
+#attackButton{
+
+    background:#d32f2f;
+
+    color:white;
+
+}
+
+#attackButton:hover{
+
+    background:#e54b4b;
+
+}
+
+#smeltButton{
+
+    background:#616161;
+
+    color:white;
+
+}
+
+#smeltButton:hover{
+
+    background:#777777;
+
+}
+
+#craftButton{
+
+    background:#8d6e63;
+
+    color:white;
+
+}
+
+#craftButton:hover{
+
+    background:#a98272;
+
+}
+
+#saveButton{
+
+    background:#1976d2;
+
+    color:white;
+
+}
+
+#resetProgressButton{
+
+    background:#ef6c00;
+
+    color:white;
+
+}
+
+#resetAllButton{
+
+    background:#b71c1c;
+
+    color:white;
+
+}
+
+/* =====================
+   Fuel Text
+===================== */
+
+#fuelText{
+
+    font-weight:bold;
+
+    color:#ffd54f;
+
+}
+
+/* =====================
+   Scrollbar
+===================== */
+
+#inventory::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#inventory::-webkit-scrollbar-thumb{
+
+    background:#666;
+
+    border-radius:6px;
+
+}
+/* ==========================================
+   style.css - Part 1C
+   Mine & Combat
+========================================== */
+
+/* =====================
+   Mine Panel
+===================== */
+
+#minePanel{
+
+    text-align:center;
+
+}
+
+#mineArea{
+
+    background:#292929;
+
+    border:3px solid #555;
+
+    border-radius:16px;
+
+    min-height:280px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:20px 0;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* =====================
+   Ore
+===================== */
+
+#ore{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    user-select:none;
+
+}
+
+#ore:hover{
+
+    transform:scale(1.05);
+
+}
+
+#ore:active{
+
+    transform:scale(.95);
+
+}
+
+#oreEmoji{
+
+    font-size:90px;
+
+}
+
+#oreName{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+
+#oreHPText{
+
+    margin-top:6px;
+
+    font-size:16px;
+
+}
+
+/* =====================
+   Combat
+===================== */
+
+#combatPanel{
+
+    text-align:center;
+
+}
+
+/* =====================
+   Tool Display
+===================== */
+
+#toolName{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+}
+
+#toolDurabilityText{
+
+    text-align:center;
+
+    margin-top:8px;
+
+    font-weight:bold;
+
+}
+
+/* =====================
+   Cooldown
+===================== */
+
+#cooldownText{
+
+    text-align:center;
+
+    margin-top:8px;
+
+    color:#90caf9;
+
+    font-weight:bold;
+
+}
+
+/* =====================
+   Progress Bars
+===================== */
+
+#playerHPBar,
+#oreHPBar,
+#toolDurabilityBar,
+#cooldownBar,
+#smeltBar{
+
+    width:100%;
+
+    height:24px;
+
+}
+
+/* =====================
+   Mine / Attack Buttons
+===================== */
+
+#mineButton,
+#attackButton{
+
+    margin-top:15px;
+
+    font-size:20px;
+
+    letter-spacing:1px;
+
+}
+/* ==========================================
+   style.css - Part 2A
+   Death Screen & Floating Effects
+========================================== */
+
+/* =====================
+   Hidden
+===================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* =====================
+   Death Screen
+===================== */
+
+#deathScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.96);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+#deathScreen h1{
+
+    font-size:72px;
+
+    color:#ff3b3b;
+
+    margin-bottom:35px;
+
+    text-shadow:0 0 20px #ff0000;
+
+}
+
+#respawnButton{
+
+    width:260px;
+
+    font-size:28px;
+
+    background:#43a047;
+
+    color:white;
+
+}
+
+/* =====================
+   Respawn Shield
+===================== */
+
+#respawnShield{
+
+    position:fixed;
+
+    top:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:#1976d2;
+
+    color:white;
+
+    padding:18px 28px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    z-index:9990;
+
+    box-shadow:0 0 18px rgba(25,118,210,.5);
+
+}
+
+#respawnShield h2{
+
+    margin-bottom:8px;
+
+}
+
+#respawnTimer{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+/* =====================
+   Floating Container
+===================== */
+
+#floatingContainer{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:9000;
+
+}
+
+/* =====================
+   Floating Popups
+===================== */
+
+#luckyHitPopup,
+#criticalHitPopup,
+#xpPopup,
+#damagePopup,
+#healPopup,
+#lootPopup{
+
+    position:absolute;
+
+    font-weight:bold;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    animation:floatUp .8s ease-out forwards;
+
+}
+
+/* =====================
+   Popup Sizes
+===================== */
+
+#luckyHitPopup{
+
+    font-size:42px;
+
+}
+
+#criticalHitPopup{
+
+    font-size:48px;
+
+}
+
+#xpPopup{
+
+    color:#ffd54f;
+
+    font-size:26px;
+
+}
+
+#damagePopup{
+
+    color:#ff5252;
+
+    font-size:28px;
+
+}
+
+#healPopup{
+
+    color:#66ff99;
+
+    font-size:28px;
+
+}
+
+#lootPopup{
+
+    color:#ffffff;
+
+    font-size:24px;
+
+}
+
+/* =====================
+   Float Animation
+===================== */
+
+@keyframes floatUp{
+
+    0%{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translateY(-45px);
+
+    }
+
+}
+/* ==========================================
+   style.css - Part 2B
+   Progress Bars & UI Polish
+========================================== */
+
+/* =====================
+   Progress Bars
+===================== */
+
+progress{
+
+    appearance:none;
+
+    -webkit-appearance:none;
+
+    border:none;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    background:#222;
+
+}
+
+progress::-webkit-progress-bar{
+
+    background:#222;
+
+}
+
+progress::-webkit-progress-value{
+
+    background:#4caf50;
+
+    transition:width .25s linear;
+
+}
+
+progress::-moz-progress-bar{
+
+    background:#4caf50;
+
+}
+
+/* =====================
+   Log
+===================== */
+
+#gameLog{
+
+    background:#232323;
+
+    border:2px solid #444;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    min-height:170px;
+
+    max-height:220px;
+
+    overflow-y:auto;
+
+    line-height:1.5;
+
+    word-wrap:break-word;
+
+}
+
+#gameLog::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#gameLog::-webkit-scrollbar-thumb{
+
+    background:#666;
+
+    border-radius:8px;
+
+}
+
+/* =====================
+   Mine Area
+===================== */
+
+#mineArea{
+
+    transition:.25s;
+
+}
+
+#mineArea.enemy{
+
+    border-color:#d32f2f;
+
+    box-shadow:0 0 20px rgba(211,47,47,.45);
+
+}
+
+#mineArea.ore{
+
+    border-color:#4caf50;
+
+}
+
+/* =====================
+   Combat Button
+===================== */
+
+#attackButton:disabled,
+#mineButton:disabled,
+#changeButton:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+
+/* =====================
+   Hover Glow
+===================== */
+
+.panel:hover{
+
+    box-shadow:0 0 14px rgba(255,255,255,.08);
+
+    transition:.2s;
+
+}
+
+/* =====================
+   Statistics Numbers
+===================== */
+
+#rightPanel span{
+
+    float:right;
+
+    font-weight:bold;
+
+    color:#90caf9;
+
+}
+
+/* =====================
+   Tool Name
+===================== */
+
+#toolName{
+
+    color:#ffe082;
+
+}
+
+/* =====================
+   HP Text
+===================== */
+
+#playerHPText{
+
+    text-align:center;
+
+    margin-top:8px;
+
+    font-weight:bold;
+
+}
+
+/* =====================
+   XP Text
+===================== */
+
+#xpText{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#ffd54f;
+
+}
+/* ==========================================
+   style.css - Part 3A
+   Final Effects
+========================================== */
+
+/* =====================
+   Disabled Buttons
+===================== */
+
+button:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+    filter:grayscale(35%);
+
+    transform:none;
+
+}
+
+/* =====================
+   Ore States
+===================== */
+
+#ore.mining{
+
+    animation:oreShake .15s linear;
+
+}
+
+#ore.enemyAlive{
+
+    cursor:crosshair;
+
+}
+
+@keyframes oreShake{
+
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-4px);}
+    50%{transform:translateX(4px);}
+    75%{transform:translateX(-3px);}
+    100%{transform:translateX(0);}
+
+}
+
+/* =====================
+   Cooldown Bar
+===================== */
+
+#cooldownBar{
+
+    transition:.12s linear;
+
+}
+
+.cooldownActive{
+
+    opacity:.8;
+
+}
+
+/* =====================
+   Low HP Warning
+===================== */
+
+.lowHealth{
+
+    animation:lowHealthFlash .8s infinite;
+
+}
+
+@keyframes lowHealthFlash{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(255,0,0,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 20px rgba(255,0,0,.65);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(255,0,0,0);
+
+    }
+
+}
+
+/* =====================
+   Enemy Spawn
+===================== */
+
+.enemySpawn{
+
+    animation:enemySpawn .45s ease;
+
+}
+
+@keyframes enemySpawn{
+
+    from{
+
+        transform:scale(.65);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* =====================
+   Ore Spawn
+===================== */
+
+.oreSpawn{
+
+    animation:oreSpawn .35s ease;
+
+}
+
+@keyframes oreSpawn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================
+   Smooth Numbers
+===================== */
+
+span{
+
+    transition:.2s;
+
+}
+
+/* =====================
+   Mine Cursor
+===================== */
+
+#mineArea{
+
+    cursor:pointer;
+
+}
+/* ==========================================
+   style.css - Part 3B
+   Legendary Effects & Polish
+========================================== */
+
+/* =====================
+   Health Regeneration
+===================== */
+
+.healing{
+
+    animation:healPulse .6s ease;
+
+}
+
+@keyframes healPulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.03);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =====================
+   Critical Hit Screen
+===================== */
+
+.criticalFlash{
+
+    animation:criticalFlash .2s;
+
+}
+
+@keyframes criticalFlash{
+
+    0%{
+
+        filter:brightness(1);
+
+    }
+
+    50%{
+
+        filter:brightness(1.3);
+
+    }
+
+    100%{
+
+        filter:brightness(1);
+
+    }
+
+}
+
+/* =====================
+   Guarguantian Ore
+===================== */
+
+.legendaryOre{
+
+    animation:legendaryGlow 2s linear infinite;
+
+}
+
+@keyframes legendaryGlow{
+
+    0%{
+
+        filter:
+        drop-shadow(0 0 10px #6cf)
+        hue-rotate(0deg);
+
+    }
+
+    100%{
+
+        filter:
+        drop-shadow(0 0 22px #fff)
+        hue-rotate(360deg);
+
+    }
+
+}
+
+/* =====================
+   Legendary Enemy
+===================== */
+
+.legendaryEnemy{
+
+    animation:bossPulse 1s infinite alternate;
+
+}
+
+@keyframes bossPulse{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.05);
+
+    }
+
+}
+
+/* =====================
+   Ready To Hit
+===================== */
+
+.ready{
+
+    box-shadow:0 0 14px rgba(76,175,80,.5);
+
+}
+
+/* =====================
+   Smelting Active
+===================== */
+
+.smelting{
+
+    animation:smelting 1s infinite linear;
+
+}
+
+@keyframes smelting{
+
+    0%{
+
+        filter:brightness(1);
+
+    }
+
+    50%{
+
+        filter:brightness(1.15);
+
+    }
+
+    100%{
+
+        filter:brightness(1);
+
+    }
+
+}
+
+/* =====================
+   Craft Success
+===================== */
+
+.crafted{
+
+    animation:crafted .4s;
+
+}
+
+@keyframes crafted{
+
+    0%{
+
+        transform:scale(.85);
+
+    }
+
+    60%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =====================
+   Smooth Image Scaling
+===================== */
+
+img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+/* ==========================================
+   MINESHAFT SHENANIGANS: REFORGED
+   style.css - Part 3C
+   Final Polish
+========================================== */
+
+/* ========= Text ========= */
+
+h1,h2,h3,p{
+
+    user-select:none;
+
+}
+
+/* ========= Buttons ========= */
+
+button{
+
+    user-select:none;
+
+    outline:none;
+
+}
+
+button:focus{
+
+    outline:3px solid rgba(255,255,255,.3);
+
+}
+
+/* ========= Panels ========= */
+
+.panel{
+
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        border-color .2s;
+
+}
+
+.panel:hover{
+
+    border-color:#777;
+
+}
+
+/* ========= Mine ========= */
+
+#mineArea{
+
+    transition:
+        background .25s,
+        border-color .25s,
+        transform .2s;
+
+}
+
+#mineArea:hover{
+
+    transform:scale(1.01);
+
+}
+
+/* ========= Ore ========= */
+
+#oreEmoji{
+
+    transition:
+        transform .15s,
+        filter .15s;
+
+}
+
+#ore:active #oreEmoji{
+
+    transform:scale(.92);
+
+}
+
+/* ========= Inventory ========= */
+
+#inventory p{
+
+    transition:
+        background .15s,
+        transform .15s;
+
+}
+
+#inventory p:hover{
+
+    background:#333;
+
+    transform:translateX(5px);
+
+}
+
+/* ========= Statistics ========= */
+
+#rightPanel p{
+
+    transition:.15s;
+
+}
+
+#rightPanel p:hover{
+
+    color:#ffe082;
+
+}
+
+/* ========= Footer ========= */
+
+footer{
+
+    user-select:none;
+
+}
+
+/* ========= Fade ========= */
+
+.fadeIn{
+
+    animation:fadeIn .25s;
+
+}
+
+.fadeOut{
+
+    animation:fadeOut .25s forwards;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes fadeOut{
+
+    from{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        opacity:0;
+
+    }
+
+}
+
+/* ========= Utility ========= */
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ========= End ========= */
