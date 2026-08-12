@@ -1,138 +1,414 @@
-/* ==========================================
-   MINESHAFT SHENANIGANS: REFORGED
-   style.css - Part 1A
-   Layout & Base
-========================================== */
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 1A
+   Foundation • Variables • Reset • Body • Header
+========================================================== */
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root{
+
+    --bg:#121212;
+    --bg2:#1b1b1b;
+    --panel:#252525;
+    --panel2:#2f2f2f;
+
+    --text:#f4f4f4;
+    --muted:#c5c5c5;
+
+    --green:#42d96b;
+    --green2:#28b652;
+
+    --red:#ff5757;
+    --red2:#e53935;
+
+    --gold:#ffd54f;
+    --gold2:#ffb300;
+
+    --blue:#56b8ff;
+    --blue2:#1976d2;
+
+    --orange:#ff9f43;
+    --orange2:#ff7b00;
+
+    --purple:#b66dff;
+    --purple2:#7e57c2;
+
+    --cyan:#55e8ff;
+
+    --radius:18px;
+
+    --shadow-small:
+        0 4px 12px rgba(0,0,0,.30);
+
+    --shadow-big:
+        0 12px 28px rgba(0,0,0,.45);
+
+    --transition:.22s ease;
+
+}
+
+/* =========================
+   RESET
+========================= */
 
 *{
+
     margin:0;
     padding:0;
+
     box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
 }
 
 body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#1f1f1f;
-    color:white;
+
+    min-height:100vh;
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+    color:var(--text);
+
+    background:
+    radial-gradient(circle at top,
+    #242424,
+    var(--bg));
+
     overflow-x:hidden;
+
 }
 
-/* =====================
-   Header
-===================== */
+/* =========================
+   SELECTION
+========================= */
+
+::selection{
+
+    background:var(--green);
+
+    color:white;
+
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+
+    width:11px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#171717;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+
+        var(--green),
+
+        var(--green2)
+
+    );
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:linear-gradient(
+
+        #5df184,
+
+        var(--green)
+
+    );
+
+}
+
+/* =========================
+   HEADER
+========================= */
 
 header{
-    background:#2b2b2b;
-    padding:20px;
+
+    background:
+    linear-gradient(
+
+        180deg,
+
+        #313131,
+
+        #242424
+
+    );
+
+    border-bottom:
+
+    3px solid
+
+    rgba(255,255,255,.08);
+
     text-align:center;
 
-    border-bottom:4px solid #555;
+    padding:
+
+    24px
+
+    18px;
+
+    box-shadow:
+
+    var(--shadow-big);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:200;
+
 }
 
 header h1{
-    font-size:34px;
+
+    font-size:2.2rem;
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    color:white;
+
+    text-shadow:
+
+        0 0 10px
+        rgba(255,255,255,.18),
+
+        0 0 22px
+        rgba(66,217,107,.15);
+
 }
 
-/* =====================
-   Main Layout
-===================== */
+header p{
+
+    margin-top:8px;
+
+    color:var(--muted);
+
+    font-size:.95rem;
+
+}
+
+/* =========================
+   GAME CONTAINER
+========================= */
 
 #game{
 
-    display:flex;
+    width:min(1700px,96%);
 
-    justify-content:space-between;
+    margin:28px auto;
 
-    align-items:flex-start;
+    display:grid;
 
-    gap:20px;
+    grid-template-columns:
 
-    padding:20px;
+    320px
 
-}
+    1fr
 
-/* =====================
-   Panels
-===================== */
+    340px;
 
-#leftPanel,
-#rightPanel{
+    gap:22px;
 
-    width:320px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:16px;
+    align-items:start;
 
 }
 
-#centerPanel{
-
-    flex:1;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:18px;
-
-}
-
-/* =====================
-   Generic Panel
-===================== */
+/* =========================
+   PANELS
+========================= */
 
 .panel{
 
-    background:#303030;
+    background:
 
-    border:3px solid #4b4b4b;
+    linear-gradient(
 
-    border-radius:14px;
+        180deg,
 
-    padding:16px;
+        var(--panel2),
+
+        var(--panel)
+
+    );
+
+    border:
+
+    2px solid
+
+    rgba(255,255,255,.05);
+
+    border-radius:
+
+    var(--radius);
+
+    padding:18px;
+
+    box-shadow:
+
+    var(--shadow-small);
+
+    transition:
+
+        transform var(--transition),
+
+        box-shadow var(--transition),
+
+        border-color var(--transition);
+
+}
+
+.panel:hover{
+
+    transform:
+
+    translateY(-4px);
+
+    border-color:
+
+    rgba(66,217,107,.45);
+
+    box-shadow:
+
+    0 10px 26px
+    rgba(66,217,107,.12);
 
 }
 
 .panel h2{
 
-    margin-bottom:12px;
+    margin-bottom:14px;
 
     text-align:center;
 
+    font-size:1.25rem;
+
+    color:var(--gold);
+
+    text-shadow:
+
+    0 0 10px
+
+    rgba(255,213,79,.18);
+
 }
 
-/* =====================
-   Buttons
-===================== */
+/* =========================
+   TEXT
+========================= */
+
+p{
+
+    line-height:1.5;
+
+}
+
+span{
+
+    font-weight:bold;
+
+    color:white;
+
+}
+
+/* =========================
+   IMAGES
+========================= */
+
+img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden{
+
+    display:none !important;
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 1B (A2)
+   Buttons • Progress Bars • Player UI • Tool UI
+========================================================== */
+
+/* =========================
+   BUTTONS
+========================= */
 
 button{
 
     width:100%;
 
-    padding:12px;
+    padding:14px;
 
-    margin-top:8px;
+    margin-top:10px;
 
     border:none;
 
-    border-radius:10px;
+    border-radius:16px;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:800;
+
+    letter-spacing:.5px;
 
     cursor:pointer;
 
-    font-size:17px;
+    transition:
+        transform .15s,
+        filter .2s,
+        box-shadow .2s,
+        background .2s;
 
-    font-weight:bold;
-
-    transition:0.2s;
+    box-shadow:
+        0 6px 16px rgba(0,0,0,.30);
 
 }
 
 button:hover{
 
-    transform:scale(1.03);
+    transform:translateY(-2px) scale(1.02);
+
+    filter:saturate(1.15);
 
 }
 
@@ -142,9 +418,95 @@ button:active{
 
 }
 
-/* =====================
-   Progress Bars
-===================== */
+button:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+    filter:grayscale(.4);
+
+    transform:none;
+
+}
+
+/* ---------- Individual Buttons ---------- */
+
+#actionButton{
+
+    background:
+    linear-gradient(180deg,#4fd86d,#2ea84f);
+
+}
+
+#actionButton:hover{
+
+    box-shadow:
+    0 0 18px rgba(66,217,107,.45);
+
+}
+
+#changeToolButton{
+
+    background:
+    linear-gradient(180deg,#ffb74d,#f57c00);
+
+}
+
+#changeToolButton:hover{
+
+    box-shadow:
+    0 0 18px rgba(255,159,67,.45);
+
+}
+
+#saveButton{
+
+    background:
+    linear-gradient(180deg,#42a5f5,#1976d2);
+
+}
+
+#resetProgressButton{
+
+    background:
+    linear-gradient(180deg,#ffa726,#ef6c00);
+
+}
+
+#resetAllButton{
+
+    background:
+    linear-gradient(180deg,#ef5350,#c62828);
+
+}
+
+#craftButton{
+
+    background:
+    linear-gradient(180deg,#8d6e63,#6d4c41);
+
+}
+
+#smeltButton{
+
+    background:
+    linear-gradient(180deg,#9e9e9e,#616161);
+
+}
+
+#respawnButton{
+
+    background:
+    linear-gradient(180deg,#55d76f,#2ea84f);
+
+    font-size:1.15rem;
+
+}
+
+/* =========================
+   PROGRESS BARS
+========================= */
 
 progress{
 
@@ -152,518 +514,795 @@ progress{
 
     height:24px;
 
-    margin-top:8px;
-
-}
-
-/* =====================
-   Footer
-===================== */
-
-footer{
-
-    margin-top:25px;
-
-    padding:18px;
-
-    text-align:center;
-
-    background:#2b2b2b;
-
-    border-top:4px solid #555;
-
-}
-/* ==========================================
-   style.css - Part 1B
-   Right Panel & Controls
-========================================== */
-
-/* =====================
-   Inventory
-===================== */
-
-#inventory{
-
-    max-height:350px;
-
-    overflow-y:auto;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:8px;
-
-}
-
-#inventory p{
-
-    background:#242424;
-
-    padding:8px;
-
-    border-radius:8px;
-
-    border-left:4px solid #66ff66;
-
-    font-size:15px;
-
-}
-
-/* =====================
-   Statistics
-===================== */
-
-#rightPanel .panel:last-child p{
-
-    background:#242424;
-
-    margin:5px 0;
-
-    padding:7px;
-
-    border-radius:8px;
-
-}
-
-/* =====================
-   Select Boxes
-===================== */
-
-select{
-
-    width:100%;
-
-    padding:10px;
-
-    margin-top:8px;
+    margin-top:10px;
 
     border:none;
 
-    border-radius:8px;
-
-    background:#3d3d3d;
-
-    color:white;
-
-    font-size:15px;
-
-}
-
-/* =====================
-   Buttons
-===================== */
-
-#changeButton{
-
-    background:#ff9800;
-
-    color:white;
-
-}
-
-#changeButton:hover{
-
-    background:#ffad33;
-
-}
-
-#mineButton{
-
-    background:#43a047;
-
-    color:white;
-
-}
-
-#mineButton:hover{
-
-    background:#5dbb5d;
-
-}
-
-#attackButton{
-
-    background:#d32f2f;
-
-    color:white;
-
-}
-
-#attackButton:hover{
-
-    background:#e54b4b;
-
-}
-
-#smeltButton{
-
-    background:#616161;
-
-    color:white;
-
-}
-
-#smeltButton:hover{
-
-    background:#777777;
-
-}
-
-#craftButton{
-
-    background:#8d6e63;
-
-    color:white;
-
-}
-
-#craftButton:hover{
-
-    background:#a98272;
-
-}
-
-#saveButton{
-
-    background:#1976d2;
-
-    color:white;
-
-}
-
-#resetProgressButton{
-
-    background:#ef6c00;
-
-    color:white;
-
-}
-
-#resetAllButton{
-
-    background:#b71c1c;
-
-    color:white;
-
-}
-
-/* =====================
-   Fuel Text
-===================== */
-
-#fuelText{
-
-    font-weight:bold;
-
-    color:#ffd54f;
-
-}
-
-/* =====================
-   Scrollbar
-===================== */
-
-#inventory::-webkit-scrollbar{
-
-    width:8px;
-
-}
-
-#inventory::-webkit-scrollbar-thumb{
-
-    background:#666;
-
-    border-radius:6px;
-
-}
-/* ==========================================
-   style.css - Part 1C
-   Mine & Combat
-========================================== */
-
-/* =====================
-   Mine Panel
-===================== */
-
-#minePanel{
-
-    text-align:center;
-
-}
-
-#mineArea{
-
-    background:#292929;
-
-    border:3px solid #555;
-
-    border-radius:16px;
-
-    min-height:280px;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    margin:20px 0;
-
-    position:relative;
+    border-radius:999px;
 
     overflow:hidden;
 
+    appearance:none;
+
+    -webkit-appearance:none;
+
 }
 
-/* =====================
-   Ore
-===================== */
+progress::-webkit-progress-bar{
 
-#ore{
+    background:#191919;
+
+}
+
+progress::-webkit-progress-value{
+
+    background:
+    linear-gradient(
+
+        90deg,
+
+        #58ef7b,
+
+        #2db34d
+
+    );
+
+    transition:width .25s;
+
+}
+
+progress::-moz-progress-bar{
+
+    background:
+    linear-gradient(
+
+        90deg,
+
+        #58ef7b,
+
+        #2db34d
+
+    );
+
+}
+
+/* =========================
+   PLAYER CARD
+========================= */
+
+#playerCard{
 
     display:flex;
 
     flex-direction:column;
 
-    align-items:center;
-
     gap:12px;
 
-    cursor:pointer;
+}
 
-    transition:.2s;
+#playerCard p{
 
-    user-select:none;
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#1d1d1d;
+
+    padding:10px 14px;
+
+    border-radius:12px;
 
 }
 
-#ore:hover{
+/* =========================
+   XP
+========================= */
 
-    transform:scale(1.05);
+#xpText{
 
-}
+    color:var(--gold);
 
-#ore:active{
-
-    transform:scale(.95);
-
-}
-
-#oreEmoji{
-
-    font-size:90px;
+    font-weight:900;
 
 }
 
-#oreName{
+#xpBar::-webkit-progress-value{
 
-    font-size:24px;
+    background:
+    linear-gradient(
+
+        90deg,
+
+        #ffe082,
+
+        #ffb300
+
+    );
+
+}
+
+#xpBar::-moz-progress-bar{
+
+    background:
+    linear-gradient(
+
+        90deg,
+
+        #ffe082,
+
+        #ffb300
+
+    );
+
+}
+
+/* =========================
+   HEALTH
+========================= */
+
+#playerHPText{
+
+    margin-top:10px;
+
+    text-align:center;
 
     font-weight:bold;
 
 }
 
-#oreHPText{
+#playerHPBar{
 
-    margin-top:6px;
-
-    font-size:16px;
-
-}
-
-/* =====================
-   Combat
-===================== */
-
-#combatPanel{
-
-    text-align:center;
+    filter:
+    drop-shadow(
+    0 0 6px rgba(76,175,80,.4));
 
 }
 
-/* =====================
-   Tool Display
-===================== */
+/* =========================
+   TOOL PANEL
+========================= */
+
+#toolCard{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+#toolCard p{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    background:#1d1d1d;
+
+}
 
 #toolName{
 
     text-align:center;
 
-    font-size:22px;
+    font-size:1.2rem;
 
-    font-weight:bold;
+    font-weight:900;
 
-    margin-bottom:10px;
+    color:#ffe082;
 
 }
 
-#toolDurabilityText{
+#toolDurabilityText,
+#cooldownText{
+
+    margin-top:10px;
 
     text-align:center;
 
-    margin-top:8px;
-
     font-weight:bold;
 
 }
-
-/* =====================
-   Cooldown
-===================== */
 
 #cooldownText{
 
-    text-align:center;
+    color:#81c784;
 
-    margin-top:8px;
+    text-shadow:
 
-    color:#90caf9;
+    0 0 8px
 
-    font-weight:bold;
+    rgba(129,199,132,.4);
 
 }
 
-/* =====================
-   Progress Bars
-===================== */
+/* =========================
+   SELECT BOXES
+========================= */
 
-#playerHPBar,
-#oreHPBar,
-#toolDurabilityBar,
-#cooldownBar,
-#smeltBar{
+select{
 
     width:100%;
 
-    height:24px;
+    margin-top:10px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#1f1f1f;
+
+    color:white;
+
+    font-size:1rem;
+
+    transition:.2s;
 
 }
 
-/* =====================
-   Mine / Attack Buttons
-===================== */
+select:hover{
 
-#mineButton,
-#attackButton{
-
-    margin-top:15px;
-
-    font-size:20px;
-
-    letter-spacing:1px;
-
-}
-/* ==========================================
-   style.css - Part 2A
-   Death Screen & Floating Effects
-========================================== */
-
-/* =====================
-   Hidden
-===================== */
-
-.hidden{
-
-    display:none !important;
+    background:#292929;
 
 }
 
-/* =====================
-   Death Screen
-===================== */
+select:focus{
 
-#deathScreen{
+    outline:
 
-    position:fixed;
+    2px solid var(--green);
 
-    inset:0;
+}
 
-    background:rgba(0,0,0,.96);
+/* =========================
+   INPUT GLOW
+========================= */
+
+button:focus,
+select:focus{
+
+    box-shadow:
+
+    0 0 12px
+
+    rgba(66,217,107,.35);
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 2A-1
+   Mine Arena • Target Card • Center Panel
+========================================================== */
+
+/* =========================
+   CENTER PANEL
+========================= */
+
+#centerPanel{
 
     display:flex;
 
     flex-direction:column;
 
+    gap:22px;
+
+}
+
+/* =========================
+   MINE PANEL
+========================= */
+
+#minePanel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+/* =========================
+   MINE AREA
+========================= */
+
+#mineArea{
+
+    min-height:430px;
+
+    border-radius:24px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #353535,
+        #202020
+    );
+
+    border:3px solid
+    rgba(255,255,255,.07);
+
+    display:flex;
+
     justify-content:center;
 
     align-items:center;
 
-    z-index:99999;
+    overflow:hidden;
+
+    position:relative;
+
+    transition:
+        .25s;
 
 }
 
-#deathScreen h1{
+/* =========================
+   SUBTLE BACKGROUND GLOW
+========================= */
 
-    font-size:72px;
+#mineArea::before{
 
-    color:#ff3b3b;
+    content:"";
 
-    margin-bottom:35px;
+    position:absolute;
 
-    text-shadow:0 0 20px #ff0000;
+    width:600px;
+
+    height:600px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+        rgba(255,255,255,.06),
+
+        transparent 70%
+
+    );
+
+    animation:
+
+    mineGlow 6s linear infinite;
 
 }
 
-#respawnButton{
+@keyframes mineGlow{
 
-    width:260px;
+    from{
 
-    font-size:28px;
+        transform:rotate(0deg);
 
-    background:#43a047;
+    }
 
-    color:white;
+    to{
+
+        transform:rotate(360deg);
+
+    }
 
 }
 
-/* =====================
-   Respawn Shield
-===================== */
+/* =========================
+   TARGET CARD
+========================= */
 
-#respawnShield{
+#targetCard{
 
-    position:fixed;
+    width:280px;
 
-    top:20px;
+    background:
 
-    left:50%;
+    linear-gradient(
 
-    transform:translateX(-50%);
+        180deg,
 
-    background:#1976d2;
+        #2f2f2f,
 
-    color:white;
+        #242424
 
-    padding:18px 28px;
+    );
 
-    border-radius:14px;
+    border-radius:24px;
+
+    padding:22px;
 
     text-align:center;
 
-    z-index:9990;
+    border:
 
-    box-shadow:0 0 18px rgba(25,118,210,.5);
+    2px solid
+
+    rgba(255,255,255,.08);
+
+    box-shadow:
+
+    0 10px 28px
+
+    rgba(0,0,0,.45);
+
+    transition:
+
+    .25s;
 
 }
 
-#respawnShield h2{
+/* =========================
+   TARGET HOVER
+========================= */
+
+#targetCard:hover{
+
+    transform:
+
+    translateY(-6px)
+    scale(1.02);
+
+    box-shadow:
+
+    0 0 24px
+
+    rgba(255,255,255,.12);
+
+}
+
+/* =========================
+   TARGET EMOJI
+========================= */
+
+#targetEmoji{
+
+    font-size:96px;
+
+    margin-bottom:12px;
+
+    animation:
+
+    idleFloat
+
+    2.5s
+
+    ease-in-out
+
+    infinite;
+
+}
+
+@keyframes idleFloat{
+
+    0%{
+
+        transform:
+        translateY(0px);
+
+    }
+
+    50%{
+
+        transform:
+        translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(0px);
+
+    }
+
+}
+
+/* =========================
+   TARGET NAME
+========================= */
+
+#targetName{
+
+    font-size:30px;
+
+    font-weight:900;
+
+    color:white;
 
     margin-bottom:8px;
 
 }
 
-#respawnTimer{
+/* =========================
+   TARGET TYPE
+========================= */
 
-    font-size:28px;
+#targetType{
+
+    color:
+
+    var(--gold);
+
+    font-weight:bold;
+
+    margin-bottom:16px;
+
+    letter-spacing:1px;
+
+}
+
+/* =========================
+   TARGET HP
+========================= */
+
+#targetHPText{
+
+    margin-top:10px;
+
+    font-weight:bold;
+
+    color:#ddd;
+
+}
+
+/* =========================
+   ACTION PANEL
+========================= */
+
+#actionPanel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 3A
+   Inventory • Furnace • Crafting
+========================================================== */
+
+/* =========================
+   RIGHT PANEL
+========================= */
+
+#rightPanel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+
+}
+
+/* =========================
+   INVENTORY
+========================= */
+
+#inventory{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    max-height:430px;
+
+    overflow-y:auto;
+
+    padding-right:4px;
+
+}
+
+/* =========================
+   INVENTORY ITEM
+========================= */
+
+.inventoryItem{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 16px;
+
+    border-radius:14px;
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #303030,
+
+        #262626
+
+    );
+
+    border:
+
+    2px solid
+
+    rgba(255,255,255,.05);
+
+    transition:.2s;
+
+}
+
+/* =========================
+   INVENTORY HOVER
+========================= */
+
+.inventoryItem:hover{
+
+    transform:
+
+    translateX(6px);
+
+    border-color:
+
+    rgba(66,217,107,.35);
+
+    box-shadow:
+
+    0 0 18px
+
+    rgba(66,217,107,.18);
+
+}
+
+/* =========================
+   COUNT
+========================= */
+
+.inventoryItem span:last-child{
+
+    font-weight:900;
+
+    color:
+
+    var(--gold);
+
+}
+
+/* =========================
+   LEGENDARY
+========================= */
+
+.inventoryItem.legendary{
+
+    border-color:
+
+    rgba(170,90,255,.55);
+
+}
+
+/* =========================
+   MYTHIC
+========================= */
+
+.inventoryItem.mythic{
+
+    border-color:
+
+    rgba(90,220,255,.45);
+
+}
+
+/* =========================
+   RECIPE
+========================= */
+
+#recipePreview{
+
+    margin-top:14px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+    background:
+
+    rgba(255,255,255,.04);
+
+}
+
+/* =========================
+   FUEL
+========================= */
+
+#fuelText{
+
+    color:
+
+    var(--gold);
 
     font-weight:bold;
 
 }
 
-/* =====================
-   Floating Container
-===================== */
+/* =========================
+   FURNACE BAR
+========================= */
+
+#smeltBar{
+
+    margin-top:14px;
+
+}
+
+/* =========================
+   STATS
+========================= */
+
+#rightPanel .panel p{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:8px;
+
+}
+
+/* =========================
+   STAT NUMBERS
+========================= */
+
+#rightPanel .panel p span{
+
+    color:
+
+    var(--blue);
+
+}
+
+/* =========================
+   CRAFT BUTTON
+========================= */
+
+#craftButton{
+
+    margin-top:14px;
+
+}
+
+/* =========================
+   SMELT BUTTON
+========================= */
+
+#smeltButton{
+
+    margin-top:14px;
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 3B
+   Floating Effects • Popups • Juice
+========================================================== */
+
+/* =========================
+   FLOATING CONTAINER
+========================= */
 
 #floatingContainer{
 
@@ -675,62 +1314,57 @@ select{
 
     overflow:hidden;
 
-    z-index:9000;
+    z-index:9999;
 
 }
 
-/* =====================
-   Floating Popups
-===================== */
+/* =========================
+   POPUPS
+========================= */
 
-#luckyHitPopup,
-#criticalHitPopup,
-#xpPopup,
-#damagePopup,
-#healPopup,
-#lootPopup{
+.popup{
 
     position:absolute;
 
-    font-weight:bold;
+    left:50%;
 
-    pointer-events:none;
+    top:50%;
 
-    user-select:none;
+    transform:translate(-50%,-50%);
 
-    animation:floatUp .8s ease-out forwards;
+    padding:12px 18px;
+
+    border-radius:16px;
+
+    font-weight:900;
+
+    letter-spacing:.5px;
+
+    color:white;
+
+    background:rgba(30,30,30,.92);
+
+    border:2px solid rgba(255,255,255,.08);
+
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+
+    animation:popupFloat .9s ease forwards;
 
 }
 
-/* =====================
-   Popup Sizes
-===================== */
-
-#luckyHitPopup{
-
-    font-size:42px;
-
-}
-
-#criticalHitPopup{
-
-    font-size:48px;
-
-}
+/* =========================
+   POPUP COLORS
+========================= */
 
 #xpPopup{
 
     color:#ffd54f;
 
-    font-size:26px;
-
 }
 
 #damagePopup{
 
-    color:#ff5252;
-
-    font-size:28px;
+    color:#ff6b6b;
 
 }
 
@@ -738,29 +1372,61 @@ select{
 
     color:#66ff99;
 
-    font-size:28px;
-
 }
 
 #lootPopup{
 
-    color:#ffffff;
-
-    font-size:24px;
+    color:#7fd8ff;
 
 }
 
-/* =====================
-   Float Animation
-===================== */
+#criticalPopup{
 
-@keyframes floatUp{
+    color:#ff5252;
+
+    text-shadow:0 0 12px rgba(255,82,82,.5);
+
+}
+
+#luckyPopup{
+
+    color:#81ff8a;
+
+}
+
+#levelUpPopup{
+
+    color:#ffe082;
+
+    font-size:1.4rem;
+
+}
+
+#toolBreakPopup{
+
+    color:#ff8a80;
+
+}
+
+/* =========================
+   FLOAT ANIMATION
+========================= */
+
+@keyframes popupFloat{
 
     0%{
 
+        opacity:0;
+
+        transform:translate(-50%,-50%) scale(.8);
+
+    }
+
+    20%{
+
         opacity:1;
 
-        transform:translateY(0);
+        transform:translate(-50%,-55%) scale(1.05);
 
     }
 
@@ -768,710 +1434,72 @@ select{
 
         opacity:0;
 
-        transform:translateY(-45px);
+        transform:translate(-50%,-140%) scale(1);
 
     }
 
 }
-/* ==========================================
-   style.css - Part 2B
-   Progress Bars & UI Polish
-========================================== */
 
-/* =====================
-   Progress Bars
-===================== */
+/* =========================
+   SCREEN FLASH
+========================= */
 
-progress{
+.screenFlash{
 
-    appearance:none;
-
-    -webkit-appearance:none;
-
-    border:none;
-
-    border-radius:12px;
-
-    overflow:hidden;
-
-    background:#222;
+    animation:screenFlash .18s;
 
 }
 
-progress::-webkit-progress-bar{
+@keyframes screenFlash{
 
-    background:#222;
+    0%{
 
-}
+        filter:brightness(1);
 
-progress::-webkit-progress-value{
+    }
 
-    background:#4caf50;
+    50%{
 
-    transition:width .25s linear;
+        filter:brightness(1.35);
 
-}
+    }
 
-progress::-moz-progress-bar{
+    100%{
 
-    background:#4caf50;
+        filter:brightness(1);
 
-}
-
-/* =====================
-   Log
-===================== */
-
-#gameLog{
-
-    background:#232323;
-
-    border:2px solid #444;
-
-    border-radius:10px;
-
-    padding:10px;
-
-    min-height:170px;
-
-    max-height:220px;
-
-    overflow-y:auto;
-
-    line-height:1.5;
-
-    word-wrap:break-word;
+    }
 
 }
 
-#gameLog::-webkit-scrollbar{
+/* =========================
+   SHAKE
+========================= */
 
-    width:8px;
+.shake{
 
-}
-
-#gameLog::-webkit-scrollbar-thumb{
-
-    background:#666;
-
-    border-radius:8px;
+    animation:shake .25s;
 
 }
 
-/* =====================
-   Mine Area
-===================== */
-
-#mineArea{
-
-    transition:.25s;
-
-}
-
-#mineArea.enemy{
-
-    border-color:#d32f2f;
-
-    box-shadow:0 0 20px rgba(211,47,47,.45);
-
-}
-
-#mineArea.ore{
-
-    border-color:#4caf50;
-
-}
-
-/* =====================
-   Combat Button
-===================== */
-
-#attackButton:disabled,
-#mineButton:disabled,
-#changeButton:disabled{
-
-    opacity:.6;
-
-    cursor:not-allowed;
-
-    transform:none;
-
-}
-
-/* =====================
-   Hover Glow
-===================== */
-
-.panel:hover{
-
-    box-shadow:0 0 14px rgba(255,255,255,.08);
-
-    transition:.2s;
-
-}
-
-/* =====================
-   Statistics Numbers
-===================== */
-
-#rightPanel span{
-
-    float:right;
-
-    font-weight:bold;
-
-    color:#90caf9;
-
-}
-
-/* =====================
-   Tool Name
-===================== */
-
-#toolName{
-
-    color:#ffe082;
-
-}
-
-/* =====================
-   HP Text
-===================== */
-
-#playerHPText{
-
-    text-align:center;
-
-    margin-top:8px;
-
-    font-weight:bold;
-
-}
-
-/* =====================
-   XP Text
-===================== */
-
-#xpText{
-
-    text-align:center;
-
-    font-size:22px;
-
-    font-weight:bold;
-
-    color:#ffd54f;
-
-}
-/* ==========================================
-   style.css - Part 3A
-   Final Effects
-========================================== */
-
-/* =====================
-   Disabled Buttons
-===================== */
-
-button:disabled{
-
-    opacity:.55;
-
-    cursor:not-allowed;
-
-    filter:grayscale(35%);
-
-    transform:none;
-
-}
-
-/* =====================
-   Ore States
-===================== */
-
-#ore.mining{
-
-    animation:oreShake .15s linear;
-
-}
-
-#ore.enemyAlive{
-
-    cursor:crosshair;
-
-}
-
-@keyframes oreShake{
+@keyframes shake{
 
     0%{transform:translateX(0);}
-    25%{transform:translateX(-4px);}
-    50%{transform:translateX(4px);}
-    75%{transform:translateX(-3px);}
+    20%{transform:translateX(-5px);}
+    40%{transform:translateX(5px);}
+    60%{transform:translateX(-3px);}
+    80%{transform:translateX(3px);}
     100%{transform:translateX(0);}
 
 }
 
-/* =====================
-   Cooldown Bar
-===================== */
-
-#cooldownBar{
-
-    transition:.12s linear;
-
-}
-
-.cooldownActive{
-
-    opacity:.8;
-
-}
-
-/* =====================
-   Low HP Warning
-===================== */
-
-.lowHealth{
-
-    animation:lowHealthFlash .8s infinite;
-
-}
-
-@keyframes lowHealthFlash{
-
-    0%{
-
-        box-shadow:0 0 0 rgba(255,0,0,0);
-
-    }
-
-    50%{
-
-        box-shadow:0 0 20px rgba(255,0,0,.65);
-
-    }
-
-    100%{
-
-        box-shadow:0 0 0 rgba(255,0,0,0);
-
-    }
-
-}
-
-/* =====================
-   Enemy Spawn
-===================== */
-
-.enemySpawn{
-
-    animation:enemySpawn .45s ease;
-
-}
-
-@keyframes enemySpawn{
-
-    from{
-
-        transform:scale(.65);
-
-        opacity:0;
-
-    }
-
-    to{
-
-        transform:scale(1);
-
-        opacity:1;
-
-    }
-
-}
-
-/* =====================
-   Ore Spawn
-===================== */
-
-.oreSpawn{
-
-    animation:oreSpawn .35s ease;
-
-}
-
-@keyframes oreSpawn{
-
-    from{
-
-        opacity:0;
-
-        transform:translateY(-20px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:translateY(0);
-
-    }
-
-}
-
-/* =====================
-   Smooth Numbers
-===================== */
-
-span{
-
-    transition:.2s;
-
-}
-
-/* =====================
-   Mine Cursor
-===================== */
-
-#mineArea{
-
-    cursor:pointer;
-
-}
-/* ==========================================
-   style.css - Part 3B
-   Legendary Effects & Polish
-========================================== */
-
-/* =====================
-   Health Regeneration
-===================== */
-
-.healing{
-
-    animation:healPulse .6s ease;
-
-}
-
-@keyframes healPulse{
-
-    0%{
-
-        transform:scale(1);
-
-    }
-
-    50%{
-
-        transform:scale(1.03);
-
-    }
-
-    100%{
-
-        transform:scale(1);
-
-    }
-
-}
-
-/* =====================
-   Critical Hit Screen
-===================== */
-
-.criticalFlash{
-
-    animation:criticalFlash .2s;
-
-}
-
-@keyframes criticalFlash{
-
-    0%{
-
-        filter:brightness(1);
-
-    }
-
-    50%{
-
-        filter:brightness(1.3);
-
-    }
-
-    100%{
-
-        filter:brightness(1);
-
-    }
-
-}
-
-/* =====================
-   Guarguantian Ore
-===================== */
-
-.legendaryOre{
-
-    animation:legendaryGlow 2s linear infinite;
-
-}
-
-@keyframes legendaryGlow{
-
-    0%{
-
-        filter:
-        drop-shadow(0 0 10px #6cf)
-        hue-rotate(0deg);
-
-    }
-
-    100%{
-
-        filter:
-        drop-shadow(0 0 22px #fff)
-        hue-rotate(360deg);
-
-    }
-
-}
-
-/* =====================
-   Legendary Enemy
-===================== */
-
-.legendaryEnemy{
-
-    animation:bossPulse 1s infinite alternate;
-
-}
-
-@keyframes bossPulse{
-
-    from{
-
-        transform:scale(1);
-
-    }
-
-    to{
-
-        transform:scale(1.05);
-
-    }
-
-}
-
-/* =====================
-   Ready To Hit
-===================== */
-
-.ready{
-
-    box-shadow:0 0 14px rgba(76,175,80,.5);
-
-}
-
-/* =====================
-   Smelting Active
-===================== */
-
-.smelting{
-
-    animation:smelting 1s infinite linear;
-
-}
-
-@keyframes smelting{
-
-    0%{
-
-        filter:brightness(1);
-
-    }
-
-    50%{
-
-        filter:brightness(1.15);
-
-    }
-
-    100%{
-
-        filter:brightness(1);
-
-    }
-
-}
-
-/* =====================
-   Craft Success
-===================== */
-
-.crafted{
-
-    animation:crafted .4s;
-
-}
-
-@keyframes crafted{
-
-    0%{
-
-        transform:scale(.85);
-
-    }
-
-    60%{
-
-        transform:scale(1.08);
-
-    }
-
-    100%{
-
-        transform:scale(1);
-
-    }
-
-}
-
-/* =====================
-   Smooth Image Scaling
-===================== */
-
-img{
-
-    user-select:none;
-
-    -webkit-user-drag:none;
-
-}
-/* ==========================================
-   MINESHAFT SHENANIGANS: REFORGED
-   style.css - Part 3C
-   Final Polish
-========================================== */
-
-/* ========= Text ========= */
-
-h1,h2,h3,p{
-
-    user-select:none;
-
-}
-
-/* ========= Buttons ========= */
-
-button{
-
-    user-select:none;
-
-    outline:none;
-
-}
-
-button:focus{
-
-    outline:3px solid rgba(255,255,255,.3);
-
-}
-
-/* ========= Panels ========= */
-
-.panel{
-
-    transition:
-        transform .2s,
-        box-shadow .2s,
-        border-color .2s;
-
-}
-
-.panel:hover{
-
-    border-color:#777;
-
-}
-
-/* ========= Mine ========= */
-
-#mineArea{
-
-    transition:
-        background .25s,
-        border-color .25s,
-        transform .2s;
-
-}
-
-#mineArea:hover{
-
-    transform:scale(1.01);
-
-}
-
-/* ========= Ore ========= */
-
-#oreEmoji{
-
-    transition:
-        transform .15s,
-        filter .15s;
-
-}
-
-#ore:active #oreEmoji{
-
-    transform:scale(.92);
-
-}
-
-/* ========= Inventory ========= */
-
-#inventory p{
-
-    transition:
-        background .15s,
-        transform .15s;
-
-}
-
-#inventory p:hover{
-
-    background:#333;
-
-    transform:translateX(5px);
-
-}
-
-/* ========= Statistics ========= */
-
-#rightPanel p{
-
-    transition:.15s;
-
-}
-
-#rightPanel p:hover{
-
-    color:#ffe082;
-
-}
-
-/* ========= Footer ========= */
-
-footer{
-
-    user-select:none;
-
-}
-
-/* ========= Fade ========= */
+/* =========================
+   FADE HELPERS
+========================= */
 
 .fadeIn{
 
-    animation:fadeIn .25s;
+    animation:fadeIn .25s ease;
 
 }
 
@@ -1512,8 +1540,2444 @@ footer{
     }
 
 }
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 4A
+   Death Screen • Loading • Log
+========================================================== */
+
+/* =========================
+   DEATH SCREEN
+========================= */
+
+#deathScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(45,0,0,.94),
+
+        rgba(0,0,0,.98)
+
+    );
+
+    backdrop-filter:blur(8px);
+
+    z-index:999999;
+
+}
+
+/* =========================
+   DEATH CARD
+========================= */
+
+.deathCard{
+
+    width:min(500px,92%);
+
+    padding:40px;
+
+    border-radius:28px;
+
+    text-align:center;
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #2d1a1a,
+
+        #1a1111
+
+    );
+
+    border:2px solid rgba(255,90,90,.35);
+
+    box-shadow:
+
+    0 0 50px rgba(255,0,0,.25);
+
+}
+
+.deathCard h1{
+
+    font-size:3rem;
+
+    color:#ff6b6b;
+
+    text-shadow:
+
+    0 0 18px rgba(255,0,0,.45);
+
+}
+
+.deathCard p{
+
+    margin:
+
+    20px 0 28px;
+
+    color:#dddddd;
+
+}
+
+/* =========================
+   LOADING SCREEN
+========================= */
+
+#loadingScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#111;
+
+    z-index:999998;
+
+}
+
+/* =========================
+   LOADING CARD
+========================= */
+
+.loadingCard{
+
+    width:min(520px,92%);
+
+    padding:34px;
+
+    border-radius:26px;
+
+    text-align:center;
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #323232,
+
+        #222
+
+    );
+
+    box-shadow:
+
+    0 0 35px rgba(0,0,0,.45);
+
+}
+
+.loadingCard h1{
+
+    color:white;
+
+    margin-bottom:12px;
+
+}
+
+#loadingText{
+
+    margin-top:16px;
+
+    color:#cfcfcf;
+
+}
+
+/* =========================
+   GAME LOG
+========================= */
+
+#gameLog{
+
+    max-height:260px;
+
+    overflow-y:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    padding:12px;
+
+    border-radius:16px;
+
+    background:#1d1d1d;
+
+    border:2px solid rgba(255,255,255,.05);
+
+}
+
+/* =========================
+   LOG ENTRIES
+========================= */
+
+.logEntry{
+
+    padding:10px 12px;
+
+    border-radius:10px;
+
+    background:#2a2a2a;
+
+    animation:logAppear .25s ease;
+
+}
+
+.logLoot{
+
+    border-left:4px solid #42d96b;
+
+}
+
+.logCombat{
+
+    border-left:4px solid #ff5757;
+
+}
+
+.logCraft{
+
+    border-left:4px solid #56b8ff;
+
+}
+
+.logSystem{
+
+    border-left:4px solid #ffd54f;
+
+}
+
+@keyframes logAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 4B
+   Polish • Glows • Small Details
+========================================================== */
+
+/* =========================
+   SECTION HEADERS
+========================= */
+
+.panel h2{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding-bottom:10px;
+
+    border-bottom:
+
+    2px solid
+
+    rgba(255,255,255,.05);
+
+}
+
+/* =========================
+   PANEL GLOW
+========================= */
+
+.panel{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.panel::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-120%;
+
+    top:0;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.06),
+
+        transparent
+
+    );
+
+    transition:.7s;
+
+}
+
+.panel:hover::before{
+
+    left:170%;
+
+}
+
+/* =========================
+   BUTTON GLOW
+========================= */
+
+button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+button::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:0;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,255,255,.20),
+
+        transparent 70%
+
+    );
+
+    transition:.2s;
+
+}
+
+button:hover::after{
+
+    opacity:1;
+
+}
+
+/* =========================
+   PANEL TITLES
+========================= */
+
+.panel h2{
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+/* =========================
+   INVENTORY COUNT
+========================= */
+
+.inventoryItem span:last-child{
+
+    min-width:65px;
+
+    text-align:right;
+
+}
+
+/* =========================
+   STATS
+========================= */
+
+#rightPanel p{
+
+    transition:.18s;
+
+}
+
+#rightPanel p:hover{
+
+    color:#ffe082;
+
+    transform:translateX(4px);
+
+}
+
+/* =========================
+   LOG
+========================= */
+
+#gameLog{
+
+    scrollbar-width:thin;
+
+}
+
+/* =========================
+   READY GLOW
+========================= */
+
+.ready{
+
+    animation:readyPulse 1.1s infinite;
+
+}
+
+@keyframes readyPulse{
+
+    0%{
+
+        box-shadow:
+
+        0 0 0 rgba(66,217,107,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 22px rgba(66,217,107,.45);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 0 rgba(66,217,107,0);
+
+    }
+
+}
+
+/* =========================
+   COOLDOWN ACTIVE
+========================= */
+
+.cooldownRunning{
+
+    opacity:.72;
+
+    filter:saturate(.75);
+
+}
+
+/* =========================
+   LOW DURABILITY
+========================= */
+
+.lowDurability{
+
+    animation:durabilityFlash .8s infinite;
+
+}
+
+@keyframes durabilityFlash{
+
+    0%{
+
+        color:white;
+
+    }
+
+    50%{
+
+        color:#ff6b6b;
+
+    }
+
+    100%{
+
+        color:white;
+
+    }
+
+}
+
+/* =========================
+   LEGENDARY TEXT
+========================= */
+
+.legendaryText{
+
+    color:#c792ff;
+
+    text-shadow:
+
+    0 0 10px rgba(199,146,255,.45);
+
+}
+
+/* =========================
+   MYTHIC TEXT
+========================= */
+
+.mythicText{
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        #5ff,
+
+        #7af,
+
+        #f7f,
+
+        #5ff
+
+    );
+
+    background-size:300%;
+
+    animation:rainbowText 4s linear infinite;
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+@keyframes rainbowText{
+
+    from{
+
+        background-position:0%;
+
+    }
+
+    to{
+
+        background-position:300%;
+
+    }
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    margin-top:40px;
+
+    opacity:.85;
+
+    text-align:center;
+
+}
+
+footer:hover{
+
+    opacity:1;
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 5A
+   Final UI Polish • Glass • Rarity • Animations
+========================================================== */
+
+/* =========================
+   GLASS EFFECT
+========================= */
+
+.panel{
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+}
+
+/* =========================
+   PANEL CORNERS
+========================= */
+
+.panel::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+    border:
+
+    1px solid
+
+    rgba(255,255,255,.03);
+
+}
+
+/* =========================
+   TITLE ICONS
+========================= */
+
+.panel h2{
+
+    user-select:none;
+
+}
+
+.panel h2::before{
+
+    opacity:.95;
+
+}
+
+/* =========================
+   ORE RARITIES
+========================= */
+
+.common{
+
+    color:#d7d7d7;
+
+}
+
+.uncommon{
+
+    color:#58d66d;
+
+}
+
+.rare{
+
+    color:#56b8ff;
+
+}
+
+.epic{
+
+    color:#b779ff;
+
+}
+
+.legendary{
+
+    color:#ffcc4d;
+
+}
+
+.mythic{
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        #56f7ff,
+
+        #7f7fff,
+
+        #ff6cff,
+
+        #56f7ff
+
+    );
+
+    background-size:300%;
+
+    animation:mythicTextFlow 4s linear infinite;
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+@keyframes mythicTextFlow{
+
+    from{
+
+        background-position:0%;
+
+    }
+
+    to{
+
+        background-position:300%;
+
+    }
+
+}
+
+/* =========================
+   PANEL ENTRANCE
+========================= */
+
+.panel{
+
+    animation:panelFade .45s ease;
+
+}
+
+@keyframes panelFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =========================
+   BUTTON PRESS
+========================= */
+
+button:active{
+
+    box-shadow:
+
+    inset 0 3px 8px rgba(0,0,0,.35);
+
+}
+
+/* =========================
+   PROGRESS GLOW
+========================= */
+
+progress{
+
+    box-shadow:
+
+    inset 0 0 8px rgba(0,0,0,.35),
+
+    0 0 10px rgba(255,255,255,.05);
+
+}
+
+/* =========================
+   INVENTORY HIGHLIGHT
+========================= */
+
+.inventoryItem:hover{
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #3b3b3b,
+
+        #2d2d2d
+
+    );
+
+}
+
+/* =========================
+   ACTION BUTTON
+========================= */
+
+#actionButton.mineMode{
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #42d96b,
+
+        #28b652
+
+    );
+
+}
+
+#actionButton.attackMode{
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #ff6666,
+
+        #d32f2f
+
+    );
+
+}
+
+/* =========================
+   ACTION MODE TRANSITION
+========================= */
+
+#actionButton{
+
+    transition:
+
+        background .25s,
+
+        transform .15s,
+
+        box-shadow .25s,
+
+        filter .2s;
+
+}
+
+/* =========================
+   DURABILITY WARNING
+========================= */
+
+.durabilityDanger{
+
+    color:#ff6b6b;
+
+    animation:dangerBlink .7s infinite;
+
+}
+
+@keyframes dangerBlink{
+
+    0%{
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        opacity:.45;
+
+    }
+
+    100%{
+
+        opacity:1;
+
+    }
+
+}
+
+/* =========================
+   XP LEVEL UP
+========================= */
+
+.levelUp{
+
+    animation:levelPulse .6s;
+
+}
+
+@keyframes levelPulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =========================
+   ORE DISCOVERED
+========================= */
+
+.discovery{
+
+    animation:discovery 1s ease;
+
+}
+
+@keyframes discovery{
+
+    0%{
+
+        transform:scale(.6);
+
+        opacity:0;
+
+    }
+
+    60%{
+
+        transform:scale(1.08);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 5B
+   Final Animations • Micro-interactions • Polish
+========================================================== */
+
+/* =========================
+   BUTTON RIPPLE
+========================= */
+
+button{
+
+    isolation:isolate;
+
+}
+
+button::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,255,255,.25),
+
+        transparent 70%
+
+    );
+
+    opacity:0;
+
+    transform:scale(.25);
+
+    transition:
+
+        opacity .25s,
+
+        transform .35s;
+
+}
+
+button:hover::before{
+
+    opacity:.55;
+
+    transform:scale(1.4);
+
+}
+
+/* =========================
+   ORE GLOW
+========================= */
+
+#targetEmoji{
+
+    filter:
+
+    drop-shadow(
+
+        0 0 12px
+
+        rgba(255,255,255,.18)
+
+    );
+
+    transition:
+
+        transform .18s,
+
+        filter .25s;
+
+}
+
+#targetCard:hover #targetEmoji{
+
+    transform:
+
+        rotate(-6deg)
+
+        scale(1.08);
+
+}
+
+/* =========================
+   HP COLORS
+========================= */
+
+.hpHigh{
+
+    --hp:#43d96b;
+
+}
+
+.hpMedium{
+
+    --hp:#ffd54f;
+
+}
+
+.hpLow{
+
+    --hp:#ff5a5a;
+
+}
+
+.hpHigh progress::-webkit-progress-value,
+.hpMedium progress::-webkit-progress-value,
+.hpLow progress::-webkit-progress-value{
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        var(--hp),
+
+        color-mix(in srgb, var(--hp) 75%, white)
+
+    );
+
+}
+
+/* =========================
+   TOOL SWITCH
+========================= */
+
+.toolSwitch{
+
+    animation:toolSwitch .28s ease;
+
+}
+
+@keyframes toolSwitch{
+
+    0%{
+
+        opacity:.4;
+
+        transform:translateY(8px);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =========================
+   MINE READY
+========================= */
+
+.mineReady{
+
+    animation:mineReady 1.2s infinite;
+
+}
+
+@keyframes mineReady{
+
+    0%{
+
+        box-shadow:
+
+        0 0 0 rgba(66,217,107,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 24px rgba(66,217,107,.35);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 0 rgba(66,217,107,0);
+
+    }
+
+}
+
+/* =========================
+   ENEMY READY
+========================= */
+
+.enemyReady{
+
+    animation:enemyReady 1.2s infinite;
+
+}
+
+@keyframes enemyReady{
+
+    0%{
+
+        box-shadow:
+
+        0 0 0 rgba(255,87,87,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 24px rgba(255,87,87,.4);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 0 rgba(255,87,87,0);
+
+    }
+
+}
+
+/* =========================
+   SMELTING
+========================= */
+
+.smelting{
+
+    animation:smeltHeat 1.2s linear infinite;
+
+}
+
+@keyframes smeltHeat{
+
+    0%{
+
+        filter:hue-rotate(0deg);
+
+    }
+
+    50%{
+
+        filter:brightness(1.15);
+
+    }
+
+    100%{
+
+        filter:hue-rotate(12deg);
+
+    }
+
+}
+
+/* =========================
+   CRAFT SUCCESS
+========================= */
+
+.crafted{
+
+    animation:crafted .45s;
+
+}
+
+@keyframes crafted{
+
+    0%{
+
+        transform:scale(.85);
+
+    }
+
+    60%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width:1100px){
+
+    #game{
+
+        grid-template-columns:1fr;
+
+    }
+
+    #leftPanel,
+    #centerPanel,
+    #rightPanel{
+
+        width:100%;
+
+    }
+
+}
+
+@media (max-width:650px){
+
+    header h1{
+
+        font-size:1.6rem;
+
+    }
+
+    .panel{
+
+        padding:14px;
+
+    }
+
+    button{
+
+        font-size:.95rem;
+
+    }
+
+    #targetEmoji{
+
+        font-size:72px;
+
+    }
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 6A
+   Premium Effects
+========================================================== */
+
+/* =========================
+   PANEL SHINE
+========================= */
+
+.panel::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:.25s;
+
+    box-shadow:
+
+        inset 0 0 30px rgba(255,255,255,.04);
+
+}
+
+.panel:hover::after{
+
+    opacity:1;
+
+}
+
+/* =========================
+   ORE IDLE ROTATION
+========================= */
+
+#targetEmoji{
+
+    animation:
+
+        idleFloat 2.5s ease-in-out infinite,
+
+        idleRotate 8s linear infinite;
+
+}
+
+@keyframes idleRotate{
+
+    from{
+
+        rotate:0deg;
+
+    }
+
+    to{
+
+        rotate:360deg;
+
+    }
+
+}
+
+/* =========================
+   BUTTON SHADOW
+========================= */
+
+button{
+
+    box-shadow:
+
+        0 5px 14px rgba(0,0,0,.35),
+
+        inset 0 1px 0 rgba(255,255,255,.08);
+
+}
+
+/* =========================
+   PANEL BORDER GLOW
+========================= */
+
+.panel:hover{
+
+    border-color:
+
+    rgba(90,190,255,.25);
+
+}
+
+/* =========================
+   INVENTORY ICON
+========================= */
+
+.inventoryItem{
+
+    gap:12px;
+
+}
+
+/* =========================
+   LEGENDARY BORDER
+========================= */
+
+.legendary{
+
+    border:
+
+    2px solid #ffca28;
+
+}
+
+/* =========================
+   MYTHIC BORDER
+========================= */
+
+.mythic{
+
+    border:
+
+    2px solid transparent;
+
+    background:
+
+    linear-gradient(#2b2b2b,#2b2b2b) padding-box,
+
+    linear-gradient(
+
+        90deg,
+
+        cyan,
+
+        magenta,
+
+        cyan
+
+    ) border-box;
+
+}
+
+/* =========================
+   PANEL SCALE
+========================= */
+
+.panel:active{
+
+    transform:scale(.995);
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    transition:.25s;
+
+}
+
+footer:hover{
+
+    letter-spacing:1px;
+
+}
+
+/* =========================
+   SMOOTH TEXT
+========================= */
+
+h1,h2,p,span{
+
+    transition:.2s;
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 6B
+   Ambient Effects • Atmosphere
+========================================================== */
+
+/* =========================
+   BODY GLOW
+========================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(
+
+        circle at 15% 20%,
+
+        rgba(66,217,107,.05),
+
+        transparent 30%
+
+    ),
+
+    radial-gradient(
+
+        circle at 85% 15%,
+
+        rgba(86,184,255,.04),
+
+        transparent 35%
+
+    ),
+
+    radial-gradient(
+
+        circle at 50% 100%,
+
+        rgba(255,213,79,.04),
+
+        transparent 45%
+
+    );
+
+    animation:
+
+    ambientShift 12s ease-in-out infinite;
+
+    z-index:-1;
+
+}
+
+@keyframes ambientShift{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    50%{
+
+        transform:translate(0,-20px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+/* =========================
+   PANEL DEPTH
+========================= */
+
+.panel{
+
+    transform-style:preserve-3d;
+
+}
+
+/* =========================
+   BUTTON POP
+========================= */
+
+button:hover{
+
+    filter:
+
+        brightness(1.08)
+
+        saturate(1.15);
+
+}
+
+/* =========================
+   BUTTON PRESS
+========================= */
+
+button:active{
+
+    filter:
+
+        brightness(.95);
+
+}
+
+/* =========================
+   INVENTORY SCROLL
+========================= */
+
+#inventory{
+
+    scroll-behavior:smooth;
+
+}
+
+/* =========================
+   TARGET CARD
+========================= */
+
+#targetCard{
+
+    overflow:hidden;
+
+}
+
+/* =========================
+   TARGET SHINE
+========================= */
+
+#targetCard::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-120%;
+
+    top:0;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.08),
+
+        transparent
+
+    );
+
+}
+
+#targetCard:hover::before{
+
+    animation:
+
+    shine .8s linear;
+
+}
+
+@keyframes shine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:170%;
+
+    }
+
+}
+
+/* =========================
+   LOG ENTRIES
+========================= */
+
+.logEntry:hover{
+
+    transform:translateX(5px);
+
+    transition:.15s;
+
+}
+
+/* =========================
+   STAT HOVER
+========================= */
+
+#rightPanel p:hover span{
+
+    color:#ffffff;
+
+    text-shadow:
+
+        0 0 8px rgba(255,255,255,.3);
+
+}
+
+/* =========================
+   ORE HP
+========================= */
+
+#targetHPText{
+
+    letter-spacing:.5px;
+
+}
+
+/* =========================
+   VERSION
+========================= */
+
+footer p{
+
+    opacity:.8;
+
+}
+
+footer:hover p{
+
+    opacity:1;
+
+}
+/* ==========================================================
+   MINESHAFT SHENANIGANS: REFORGED v2.0
+   CSS PARTINHO 7A
+   Dust • Particles • Cave Atmosphere
+========================================================== */
+
+/* =========================
+   PARTICLE LAYER
+========================= */
+
+#particleLayer{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle{
+
+    position:absolute;
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.25);
+
+    animation:
+
+        particleFloat linear forwards;
+
+}
+
+@keyframes particleFloat{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(20px)
+            scale(.2);
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translateY(-180px)
+            scale(1);
+
+    }
+
+}
+
+/* =========================
+   ORE SPARKS
+========================= */
+
+.spark{
+
+    position:absolute;
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#ffe082;
+
+    box-shadow:
+
+        0 0 12px #ffd54f;
+
+    animation:
+
+        spark .55s linear forwards;
+
+}
+
+@keyframes spark{
+
+    from{
+
+        opacity:1;
+
+        transform:
+
+            translate(0,0);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+
+            translate(
+
+                var(--dx),
+
+                var(--dy)
+
+            );
+
+    }
+
+}
+
+/* =========================
+   LEGENDARY STARS
+========================= */
+
+.legendaryStar{
+
+    position:absolute;
+
+    color:#fff;
+
+    animation:
+
+        legendaryStar 1.8s linear infinite;
+
+}
+
+@keyframes legendaryStar{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.3);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(-40px)
+
+            scale(1.2);
+
+    }
+
+}
+
+/* =========================
+   CAVE FOG
+========================= */
+
+#mineFog{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:.18;
+
+    background:
+
+        radial-gradient(
+
+            rgba(255,255,255,.05),
+
+            transparent 70%
+
+        );
+
+    animation:
+
+        fogMove 12s ease-in-out infinite;
+
+}
+
+@keyframes fogMove{
+
+    0%{
+
+        transform:translateX(-20px);
+
+    }
+
+    50%{
+
+        transform:translateX(20px);
+
+    }
+
+    100%{
+
+        transform:translateX(-20px);
+
+    }
+
+}
+/* =========================
+   SCREEN SHAKE LEVELS
+========================= */
+
+.shakeSmall{
+
+    animation:shakeSmall .18s;
+
+}
+
+.shakeMedium{
+
+    animation:shakeMedium .22s;
+
+}
+
+.shakeBig{
+
+    animation:shakeBig .3s;
+
+}
+
+@keyframes shakeSmall{
+
+    25%{transform:translateX(-2px);}
+    50%{transform:translateX(2px);}
+    75%{transform:translateX(-1px);}
+
+}
+
+@keyframes shakeMedium{
+
+    20%{transform:translateX(-4px);}
+    40%{transform:translateX(4px);}
+    60%{transform:translateX(-3px);}
+    80%{transform:translateX(3px);}
+
+}
+
+@keyframes shakeBig{
+
+    20%{transform:translate(-7px,2px);}
+    40%{transform:translate(7px,-2px);}
+    60%{transform:translate(-5px,2px);}
+    80%{transform:translate(5px,-2px);}
+
+}
+
+/* =========================
+   DISCOVERY FLASH
+========================= */
+
+.discoveryFlash{
+
+    animation:
+
+        discoveryFlash .8s;
+
+}
+
+@keyframes discoveryFlash{
+
+    0%{
+
+        filter:brightness(1);
+
+    }
+
+    30%{
+
+        filter:brightness(1.8);
+
+    }
+
+    100%{
+
+        filter:brightness(1);
+
+    }
+
+}
+/* ==========================================================
+   PART 7C
+   Tiny Details
+========================================================== */
+
+/* =========================
+   Nice Selection
+========================= */
+
+::selection{
+
+    background:#53d769;
+
+    color:white;
+
+}
+
+/* =========================
+   Smooth Images
+========================= */
+
+img{
+
+    image-rendering:auto;
+
+    user-select:none;
+
+    pointer-events:none;
+
+}
+
+/* =========================
+   Better Text
+========================= */
+
+body{
+
+    text-rendering:optimizeLegibility;
+
+    -webkit-font-smoothing:antialiased;
+
+}
+
+/* =========================
+   Better Focus
+========================= */
+
+button:focus-visible,
+select:focus-visible{
+
+    outline:2px solid #66b8ff;
+
+    outline-offset:3px;
+
+}
+
+/* =========================
+   Better Progress
+========================= */
+
+progress{
+
+    overflow:hidden;
+
+}
+
+progress::-webkit-progress-value{
+
+    transition:
+
+        width .18s linear,
+
+        background .25s;
+
+}
+
+/* =========================
+   HP Shake
+========================= */
+
+.hpLost{
+
+    animation:hpLost .22s;
+
+}
+
+@keyframes hpLost{
+
+    20%{
+
+        transform:translateX(-3px);
+
+    }
+
+    40%{
+
+        transform:translateX(3px);
+
+    }
+
+    60%{
+
+        transform:translateX(-2px);
+
+    }
+
+    80%{
+
+        transform:translateX(2px);
+
+    }
+
+}
+
+/* =========================
+   XP Gain
+========================= */
+
+.xpGain{
+
+    animation:xpGain .35s;
+
+}
+
+@keyframes xpGain{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =========================
+   Inventory Gain
+========================= */
+
+.itemGain{
+
+    animation:itemGain .4s;
+
+}
+
+@keyframes itemGain{
+
+    0%{
+
+        background:#42d96b;
+
+    }
+
+    100%{
+
+        background:inherit;
+
+    }
+
+}
+
+/* =========================
+   Craft Flash
+========================= */
+
+.recipeSuccess{
+
+    animation:recipeSuccess .5s;
+
+}
+
+@keyframes recipeSuccess{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(255,213,79,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 20px rgba(255,213,79,.45);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(255,213,79,0);
+
+    }
+
+}
+
+/* =========================
+   Smelting Finished
+========================= */
+
+.smeltDone{
+
+    animation:smeltDone .45s;
+
+}
+
+@keyframes smeltDone{
+
+    0%{
+
+        transform:scale(.9);
+
+    }
+
+    60%{
+
+        transform:scale(1.06);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =========================
+   Scrollbars
+========================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#232323;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#575757;
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#777;
+
+}
+/* ==========================================
+   PART 7D
+   Micro Polish
+========================================== */
+
+/* ========= Buttons ========= */
+
+button{
+
+    letter-spacing:.6px;
+
+    font-weight:700;
+
+}
+
+button:hover{
+
+    filter:saturate(1.12);
+
+}
+
+/* ========= Select ========= */
+
+select{
+
+    cursor:pointer;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        transform .15s;
+
+}
+
+select:hover{
+
+    background:#393939;
+
+}
+
+select:active{
+
+    transform:scale(.99);
+
+}
+
+/* ========= Progress ========= */
+
+progress{
+
+    border-radius:999px;
+
+}
+
+progress::-webkit-progress-bar{
+
+    border-radius:999px;
+
+}
+
+progress::-webkit-progress-value{
+
+    border-radius:999px;
+
+}
+
+/* ========= Inventory ========= */
+
+.inventoryItem{
+
+    cursor:default;
+
+}
+
+.inventoryItem:hover{
+
+    padding-left:20px;
+
+}
+
+/* ========= Target ========= */
+
+#targetName{
+
+    word-break:break-word;
+
+}
+
+/* ========= Statistics ========= */
+
+#rightPanel p{
+
+    border-radius:8px;
+
+    padding:6px 8px;
+
+}
+
+#rightPanel p:hover{
+
+    background:rgba(255,255,255,.03);
+
+}
+
+/* ========= Footer ========= */
+
+footer{
+
+    transition:
+        opacity .2s,
+        transform .2s;
+
+}
+
+footer:hover{
+
+    transform:translateY(-2px);
+
+}
 
 /* ========= Utility ========= */
+
+.noSelect{
+
+    user-select:none;
+
+}
+
+.hidden{
+
+    display:none!important;
+
+}
 
 .center{
 
@@ -1524,5 +3988,3 @@ footer{
     align-items:center;
 
 }
-
-/* ========= End ========= */

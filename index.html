@@ -1,473 +1,736 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MINESHAFT SHENANIGANS: REFORGED</title>
 
-    <link rel="stylesheet" href="style.css">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>⛏️ MINESHAFT SHENANIGANS: REFORGED</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-<!-- Death Screen -->
+<!-- =========================================
+     DEATH SCREEN
+========================================= -->
 
 <div id="deathScreen" class="hidden">
 
-    <h1>YOU DIED!</h1>
+    <div class="deathCard">
 
-    <button id="respawnButton">
-        Respawn
-    </button>
+        <h1>💀 YOU DIED 💀</h1>
+
+        <p>
+            Better luck next mining trip...
+        </p>
+
+        <button id="respawnButton">
+            🔄 Respawn
+        </button>
+
+    </div>
 
 </div>
 
-<!-- Header -->
+<!-- =========================================
+     RESPAWN SHIELD
+========================================= -->
+
+<div id="respawnShield" class="hidden">
+
+    <h2>🛡️ Respawn Protection</h2>
+
+    <p>
+
+        Remaining:
+        <span id="respawnTimer">
+            20
+        </span>s
+
+    </p>
+
+</div>
+
+<!-- =========================================
+     HEADER
+========================================= -->
 
 <header>
 
     <h1>
-        ⛏️ MINESHAFT SHENANIGANS: REFORGED ⛏️
+
+        ⛏️ MINESHAFT SHENANIGANS: REFORGED
+
     </h1>
-
-</header>
-
-<!-- Main Layout -->
-
-<div id="game">
-
-<!-- LEFT PANEL -->
-
-<aside id="leftPanel">
-
-    <!-- XP -->
-
-    <section class="panel">
-
-        <h2>⭐ XP</h2>
-
-        <p id="xpText">0 XP</p>
-
-    </section>
-
-    <!-- HP -->
-
-    <section class="panel">
-
-        <h2>❤️ Health</h2>
-
-        <progress
-            id="playerHPBar"
-            value="100"
-            max="100">
-        </progress>
-
-        <p id="playerHPText">
-            100 / 100
-        </p>
-
-    </section>
-
-    <!-- DATA -->
-
-    <section class="panel">
-
-        <h2>🌐 DATA</h2>
-
-        <button id="saveButton">
-            Save
-        </button>
-
-        <button id="resetProgressButton">
-            Reset Progress
-        </button>
-
-        <button id="resetAllButton">
-            Reset All
-        </button>
-
-    </section>
-
-    <!-- Game Log -->
-
-    <section class="panel">
-
-        <h2>📜 Log</h2>
-
-        <div id="gameLog">
-
-            Welcome to the mines!
-
-        </div>
-
-    </section>
-
-</aside>
-
-<!-- CENTER -->
-
-<main id="centerPanel">
-
-    <!-- Mine -->
-
-    <section id="minePanel">
-
-        <h2>⛏️ Mine</h2>
-
-        <div id="mineArea">
-
-            <div id="ore">
-
-                <div id="oreEmoji">
-                    ◾
-                </div>
-
-                <div id="oreName">
-                    Stone (Normal)
-                </div>
-
-                <progress
-                    id="oreHPBar"
-                    value="75"
-                    max="75">
-                </progress>
-
-                <p id="oreHPText">
-                    75 / 75 HP
-                </p>
-
-            </div>
-
-        </div>
-
-        <button id="mineButton">
-
-            MINE
-
-        </button>
-
-    </section>
-
-    <!-- Combat -->
-
-    <section id="combatPanel">
-
-        <h2>⚔️ Combat</h2>
-
-        <button id="attackButton">
-
-            ATTACK
-
-        </button>
-
-    </section>
-
-    <!-- Current Tool -->
-
-    <section class="panel">
-
-        <h2>🛠️ Current Tool</h2>
-
-        <p id="toolName">
-
-            Stone Pickaxe
-
-        </p>
-
-        <progress
-            id="toolDurabilityBar"
-            value="20"
-            max="20">
-        </progress>
-
-        <p id="toolDurabilityText">
-
-            20 / 20
-
-        </p>
-
-    </section>
-
-    <!-- Cooldown -->
-
-    <section class="panel">
-
-        <h2>⏱ Cooldown</h2>
-
-        <progress
-            id="cooldownBar"
-            value="100"
-            max="100">
-        </progress>
-
-        <p id="cooldownText">
-
-            Ready!
-
-        </p>
-
-    </section>
-<!-- RIGHT PANEL -->
-
-<aside id="rightPanel">
-
-    <!-- Change Tool -->
-
-    <section class="panel">
-
-        <h2>🔄 Tool</h2>
-
-        <button id="changeButton">
-
-            Change
-
-        </button>
-
-    </section>
-
-    <!-- Inventory -->
-
-    <section class="panel">
-
-        <h2>🎒 Inventory</h2>
-
-        <div id="inventory">
-
-            <p>🪨 Stone: <span id="stoneCount">0</span></p>
-
-            <p>🟫 Copper Ore: <span id="copperOreCount">0</span></p>
-            <p>🔶 Copper: <span id="copperCount">0</span></p>
-
-            <p>⚫ Coal: <span id="coalCount">2</span></p>
-
-            <p>⬜ Iron Ore: <span id="ironOreCount">0</span></p>
-            <p>⬜ Iron: <span id="ironCount">0</span></p>
-
-            <p>🟨 Gold Ore: <span id="goldOreCount">0</span></p>
-            <p>⚜️ Gold: <span id="goldCount">0</span></p>
-
-            <p>💎 Diamond Ore: <span id="diamondOreCount">0</span></p>
-            <p>💎 Diamond: <span id="diamondCount">0</span></p>
-
-            <p>🟣 Dark Crystal Ore:
-                <span id="darkCrystalOreCount">0</span>
-            </p>
-
-            <p>◼️ Dark Crystal:
-                <span id="darkCrystalCount">0</span>
-            </p>
-
-            <p>🌌 Guarguantian Ore:
-                <span id="guarguantianOreCount">0</span>
-            </p>
-
-            <p>🌌🌀 Guarguantian:
-                <span id="guarguantianCount">0</span>
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- Smelting -->
-
-    <section class="panel">
-
-        <h2>🔥 Smelting</h2>
-
-        <select id="smeltSelect">
-
-            <option value="">Choose Ore</option>
-
-            <option value="copperOre">Copper Ore</option>
-            <option value="ironOre">Iron Ore</option>
-            <option value="goldOre">Gold Ore</option>
-            <option value="diamondOre">Diamond Ore</option>
-            <option value="darkCrystalOre">Dark Crystal Ore</option>
-            <option value="guarguantianOre">Guarguantian Ore</option>
-
-        </select>
-
-        <button id="smeltButton">
-
-            Smelt
-
-        </button>
-
-        <progress
-            id="smeltBar"
-            value="0"
-            max="100">
-        </progress>
-
-        <p>
-
-            Fuel:
-            <span id="fuelText">
-
-                2 Coal
-
-            </span>
-
-        </p>
-
-    </section>
-
-    <!-- Crafting -->
-
-    <section class="panel">
-
-        <h2>🛠️ Crafting</h2>
-
-        <select id="craftType">
-
-            <option>Pickaxe</option>
-            <option>Sword</option>
-
-        </select>
-
-        <select id="craftMaterial">
-
-            <option>Stone</option>
-            <option>Copper</option>
-            <option>Iron</option>
-            <option>Gold</option>
-            <option>Diamond</option>
-            <option>Dark Crystal</option>
-            <option>Guarguantian</option>
-
-        </select>
-
-        <button id="craftButton">
-
-            Craft
-
-        </button>
-
-    </section>
-
-    <!-- Statistics -->
-
-    <section class="panel">
-
-        <h2>📊 Statistics</h2>
-
-        <p>Total Ores:
-            <span id="totalOres">0</span>
-        </p>
-
-        <p>Stone:
-            <span id="statStone">0</span>
-        </p>
-
-        <p>Copper:
-            <span id="statCopper">0</span>
-        </p>
-
-        <p>Coal:
-            <span id="statCoal">0</span>
-        </p>
-
-        <p>Iron:
-            <span id="statIron">0</span>
-        </p>
-
-        <p>Gold:
-            <span id="statGold">0</span>
-        </p>
-
-        <p>Diamond:
-            <span id="statDiamond">0</span>
-        </p>
-
-        <p>Dark Crystal:
-            <span id="statDarkCrystal">0</span>
-        </p>
-
-        <p>Guarguantian:
-            <span id="statGuarguantian">0</span>
-        </p>
-
-    </section>
-
-</aside>
-<!-- Floating Effects -->
-
-<div id="floatingContainer"></div>
-
-<!-- Respawn Shield -->
-
-<div id="respawnShield" class="hidden">
-
-    <h2>
-        🛡️ Safe for 20 seconds
-    </h2>
-
-    <p id="respawnTimer">
-        20
-    </p>
-
-</div>
-
-<!-- Lucky Hit -->
-
-<div id="luckyHitPopup" class="hidden">
-
-    💫
-
-</div>
-
-<!-- Critical Hit -->
-
-<div id="criticalHitPopup" class="hidden">
-
-    💥
-
-</div>
-
-<!-- Floating XP -->
-
-<div id="xpPopup" class="hidden">
-
-    +5 XP
-
-</div>
-
-<!-- Floating Damage -->
-
-<div id="damagePopup" class="hidden">
-
-    -20
-
-</div>
-
-<!-- Floating Heal -->
-
-<div id="healPopup" class="hidden">
-
-    +2 ❤️
-
-</div>
-
-<!-- Floating Loot -->
-
-<div id="lootPopup" class="hidden">
-
-    +1 🪨
-
-</div>
-
-<!-- Version -->
-
-<footer>
 
     <p>
 
-        MINESHAFT SHENANIGANS:
-        REFORGED
-        v1.0
+        Version 2.0
 
     </p>
+
+</header>
+
+<!-- =========================================
+     MAIN GAME
+========================================= -->
+
+<div id="game">
+
+<!-- =========================================
+     LEFT SIDEBAR
+========================================= -->
+
+<aside id="leftPanel">
+
+<!-- Player Card -->
+
+<section class="panel">
+
+<h2>👤 PLAYER</h2>
+
+<div id="playerCard">
+
+<p>
+
+Level:
+<span id="playerLevel">
+1
+</span>
+
+</p>
+
+<p>
+
+⭐ XP:
+<span id="xpText">
+0 / 100
+</span>
+
+</p>
+
+<progress
+id="xpBar"
+value="0"
+max="100">
+</progress>
+
+</div>
+
+</section>
+
+<!-- Health -->
+
+<section class="panel">
+
+<h2>❤️ HEALTH</h2>
+
+<progress
+id="playerHPBar"
+value="100"
+max="100">
+</progress>
+
+<p id="playerHPText">
+
+100 / 100
+
+</p>
+
+</section>
+
+<!-- Equipped Tool -->
+
+<section class="panel">
+
+<h2>🛠️ EQUIPPED TOOL</h2>
+
+<p id="toolName">
+
+⛏️ Stone Pickaxe
+
+</p>
+
+<h3>Durability</h3>
+
+<progress
+id="toolDurabilityBar"
+value="20"
+max="20">
+</progress>
+
+<p id="toolDurabilityText">
+
+20 / 20
+
+</p>
+
+<h3>Cooldown</h3>
+
+<progress
+id="cooldownBar"
+value="100"
+max="100">
+</progress>
+
+<p id="cooldownText">
+
+READY!
+
+</p>
+
+</section>
+
+<!-- Save -->
+
+<section class="panel">
+
+<h2>💾 DATA</h2>
+
+<button id="saveButton">
+
+💾 Save
+
+</button>
+
+<button id="resetProgressButton">
+
+♻️ Reset Progress
+
+</button>
+
+<button id="resetAllButton">
+
+🗑️ Reset Everything
+
+</button>
+
+</section>
+
+<!-- Log -->
+
+<section class="panel">
+
+<h2>📜 GAME LOG</h2>
+
+<div id="gameLog">
+
+Welcome to the mines! ⛏️
+
+</div>
+
+</section>
+
+</aside>
+<!-- =========================================
+     CENTER PANEL
+========================================= -->
+
+<main id="centerPanel">
+
+<!-- =========================================
+     MINE ARENA
+========================================= -->
+
+<section id="minePanel" class="panel">
+
+<h2>⛏️ MINE</h2>
+
+<div id="mineArea">
+
+<div id="targetCard">
+
+<div id="targetEmoji">
+
+◾
+
+</div>
+
+<h2 id="targetName">
+
+Stone
+
+</h2>
+
+<p id="targetType">
+
+🪨 Ore
+
+</p>
+
+<progress
+id="targetHPBar"
+value="75"
+max="75">
+</progress>
+
+<p id="targetHPText">
+
+75 / 75 HP
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================
+     ACTION CONTROLS
+========================================= -->
+
+<section id="actionPanel" class="panel">
+
+<h2>🎯 ACTION</h2>
+
+<button id="actionButton">
+
+⛏️ MINE
+
+</button>
+
+<button id="changeToolButton">
+
+🔄 CHANGE TOOL
+
+</button>
+
+</section>
+
+<!-- =========================================
+     CURRENT TOOL
+========================================= -->
+
+<section class="panel">
+
+<h2>⚒️ TOOL INFO</h2>
+
+<div id="toolCard">
+
+<p>
+
+Tool:
+<span id="toolDisplay">
+
+⛏️ Stone Pickaxe
+
+</span>
+
+</p>
+
+<p>
+
+Mining Power:
+<span id="toolPower">
+
+5
+
+</span>
+
+</p>
+
+<p>
+
+Cooldown:
+<span id="toolCooldown">
+
+0.40s
+
+</span>
+
+</p>
+
+<p>
+
+Durability:
+<span id="toolDurability">
+
+20 / 20
+
+</span>
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =========================================
+     CURRENT TARGET
+========================================= -->
+
+<section class="panel">
+
+<h2>👀 TARGET</h2>
+
+<div id="targetInfo">
+
+<p>
+
+Name:
+<span id="targetInfoName">
+
+Stone
+
+</span>
+
+</p>
+
+<p>
+
+Type:
+<span id="targetInfoType">
+
+Ore
+
+</span>
+
+</p>
+
+<p>
+
+Health:
+<span id="targetInfoHealth">
+
+75 / 75
+
+</span>
+
+</p>
+
+</div>
+
+</section>
+
+</main>
+<!-- =========================================
+     RIGHT PANEL
+========================================= -->
+
+<aside id="rightPanel">
+
+<!-- =========================================
+     INVENTORY
+========================================= -->
+
+<section class="panel">
+
+<h2>🎒 INVENTORY</h2>
+
+<div id="inventory">
+
+<div class="inventoryItem">
+<span>🪨 Stone</span>
+<span id="stoneCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>🟫 Copper Ore</span>
+<span id="copperOreCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>🔶 Copper</span>
+<span id="copperCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>⚫ Coal</span>
+<span id="coalCount">×2</span>
+</div>
+
+<div class="inventoryItem">
+<span>⬜ Iron Ore</span>
+<span id="ironOreCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>⬜ Iron</span>
+<span id="ironCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>🟨 Gold Ore</span>
+<span id="goldOreCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>⚜️ Gold</span>
+<span id="goldCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>💎 Diamond Ore</span>
+<span id="diamondOreCount">×0</span>
+</div>
+
+<div class="inventoryItem">
+<span>💎 Diamond</span>
+<span id="diamondCount">×0</span>
+</div>
+
+<div class="inventoryItem legendary">
+<span>🟣 Dark Crystal Ore</span>
+<span id="darkCrystalOreCount">×0</span>
+</div>
+
+<div class="inventoryItem legendary">
+<span>◼️ Dark Crystal</span>
+<span id="darkCrystalCount">×0</span>
+</div>
+
+<div class="inventoryItem mythic">
+<span>🌌 Guarguantian Ore</span>
+<span id="guarguantianOreCount">×0</span>
+</div>
+
+<div class="inventoryItem mythic">
+<span>🌌🌀 Guarguantian</span>
+<span id="guarguantianCount">×0</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================
+     SMELTING
+========================================= -->
+
+<section class="panel">
+
+<h2>🔥 FURNACE</h2>
+
+<select id="smeltSelect">
+
+<option value="">Select Ore</option>
+
+<option value="copperOre">🟫 Copper Ore</option>
+<option value="ironOre">⬜ Iron Ore</option>
+<option value="goldOre">🟨 Gold Ore</option>
+<option value="diamondOre">💎 Diamond Ore</option>
+<option value="darkCrystalOre">🟣 Dark Crystal Ore</option>
+<option value="guarguantianOre">🌌 Guarguantian Ore</option>
+
+</select>
+
+<button id="smeltButton">
+
+🔥 SMELT
+
+</button>
+
+<progress
+id="smeltBar"
+value="0"
+max="100">
+</progress>
+
+<p>
+
+Fuel:
+<span id="fuelText">
+
+⚫ 2 Coal
+
+</span>
+
+</p>
+
+</section>
+
+<!-- =========================================
+     CRAFTING
+========================================= -->
+
+<section class="panel">
+
+<h2>🛠️ CRAFTING</h2>
+
+<select id="craftType">
+
+<option value="pickaxe">⛏️ Pickaxe</option>
+<option value="sword">⚔️ Sword</option>
+
+</select>
+
+<select id="craftMaterial">
+
+<option value="stone">🪨 Stone</option>
+<option value="copper">🟫 Copper</option>
+<option value="iron">⬜ Iron</option>
+<option value="gold">🟨 Gold</option>
+<option value="diamond">💎 Diamond</option>
+<option value="darkCrystal">◼️ Dark Crystal</option>
+<option value="guarguantian">🌌 Guarguantian</option>
+
+</select>
+
+<div id="recipePreview">
+
+⛏️ Pickaxe = 3 Materials
+
+</div>
+
+<button id="craftButton">
+
+🛠️ CRAFT
+
+</button>
+
+</section>
+
+<!-- =========================================
+     STATISTICS
+========================================= -->
+
+<section class="panel">
+
+<h2>📊 STATISTICS</h2>
+
+<p>Total Ores Mined <span id="totalOres">0</span></p>
+
+<p>🪨 Stone <span id="statStone">0</span></p>
+
+<p>🟫 Copper <span id="statCopper">0</span></p>
+
+<p>⚫ Coal <span id="statCoal">0</span></p>
+
+<p>⬜ Iron <span id="statIron">0</span></p>
+
+<p>🟨 Gold <span id="statGold">0</span></p>
+
+<p>💎 Diamond <span id="statDiamond">0</span></p>
+
+<p>◼️ Dark Crystal <span id="statDarkCrystal">0</span></p>
+
+<p>🌌 Guarguantian <span id="statGuarguantian">0</span></p>
+
+</section>
+
+</aside>
+<!-- =========================================
+     FLOATING EFFECTS
+========================================= -->
+
+<div id="floatingContainer"></div>
+
+<div id="xpPopup" class="popup hidden">
+
+    ⭐ +5 XP
+
+</div>
+
+<div id="damagePopup" class="popup hidden">
+
+    💥 -20
+
+</div>
+
+<div id="healPopup" class="popup hidden">
+
+    ❤️ +2
+
+</div>
+
+<div id="lootPopup" class="popup hidden">
+
+    🪨 +1 Stone
+
+</div>
+
+<div id="criticalPopup" class="popup hidden">
+
+    💥 CRITICAL HIT!
+
+</div>
+
+<div id="luckyPopup" class="popup hidden">
+
+    🍀 LUCKY HIT!
+
+</div>
+
+<div id="levelUpPopup" class="popup hidden">
+
+    🌟 LEVEL UP!
+
+</div>
+
+<div id="toolBreakPopup" class="popup hidden">
+
+    🛠️ TOOL BROKE!
+
+</div>
+
+<!-- =========================================
+     LOADING SCREEN
+========================================= -->
+
+<div id="loadingScreen">
+
+<div class="loadingCard">
+
+<h1>
+
+⛏️ MINESHAFT SHENANIGANS
+
+</h1>
+
+<p>
+
+REFORGED
+
+</p>
+
+<progress
+id="loadingBar"
+value="0"
+max="100">
+</progress>
+
+<p id="loadingText">
+
+Preparing the mine...
+
+</p>
+
+</div>
+
+</div>
+
+<!-- =========================================
+     VERSION
+========================================= -->
+
+<footer>
+
+<div id="versionBox">
+
+<p>
+
+⛏️ MINESHAFT SHENANIGANS: REFORGED
+
+</p>
+
+<p>
+
+Version 2.0
+
+</p>
+
+<p>
+
+Made with ❤️ and lots of ☕.
+
+</p>
+
+</div>
 
 </footer>
 
@@ -476,4 +739,5 @@
 <script src="script.js"></script>
 
 </body>
+
 </html>
